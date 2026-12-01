@@ -13,6 +13,10 @@
     <priority>0.90</priority>
   </url>
   <url>
+    <loc>https://stellamarie.com.mx/distribuidores.html</loc>
+    <priority>0.80</priority>
+  </url>
+  <url>
     <loc>https://stellamarie.com.mx/santoral.html</loc>
     <priority>0.80</priority>
   </url>

@@ -1,0 +1,29 @@
+/* Ajuste de encabezado: logo sin romperse y menú que no se encima */
+.main-header .container{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:nowrap}
+.logo-container{flex:0 0 auto;white-space:nowrap;max-width:none}
+.logo-text{white-space:nowrap}
+.main-nav{flex:0 0 auto}
+.nav-menu a{white-space:nowrap}
+
+/* Pantallas muy anchas: menú en una sola fila, compacto */
+@media (min-width:1360px){
+  .main-header .container{max-width:1320px}
+  .logo-text{font-size:1.5rem}
+  .nav-menu{display:flex!important;flex-wrap:nowrap}
+  .nav-menu li{margin-left:.7rem}
+  .nav-menu a{font-size:.72rem}
+  .nav-toggle{display:none!important}
+}
+
+/* Resto de pantallas: menú hamburguesa (hay 9 enlaces, no caben en una fila) */
+@media (max-width:1359px){
+  .nav-toggle{display:block!important;font-size:1.8rem;line-height:1}
+  .nav-menu{display:none!important;position:absolute;top:100%;left:0;right:0;width:100%;flex-direction:column;background:#fff;text-align:center;border-top:1px solid #eee;box-shadow:0 8px 16px rgba(0,0,0,.12);padding:6px 0;z-index:1000}
+  .nav-menu.active{display:flex!important}
+  .nav-menu li{margin:0}
+  .nav-menu a{display:block;padding:13px 24px;font-size:.9rem}
+}
+@media (max-width:768px){
+  .logo-text{font-size:1.3rem}
+  .logo-icon{height:45px}
+}

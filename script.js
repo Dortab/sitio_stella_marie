@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', function() {
-    
+
     // --- Funcionalidad del Menú Móvil ---
     const navToggle = document.querySelector('.nav-toggle');
     const navMenu = document.querySelector('.nav-menu');
@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // --- Franja de Aviso de Preventa (Todas las páginas) ---
+    // --- Franja de Aviso de la Agenda (Todas las páginas) ---
     const preventaStrip = document.getElementById('preventa-strip');
     const preventaStripClose = document.getElementById('preventa-strip-close');
 
@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // --- Tarjeta Flotante de Preventa (Página Santoral) ---
+    // --- Tarjeta Flotante de la Agenda (Página Santoral) ---
     // Aparece después de 15 segundos o al bajar en la página, una vez por visita.
     const preventaCard = document.getElementById('preventa-card');
     const preventaCardClose = document.getElementById('preventa-card-close');
@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const closeBtn = document.getElementById('modal-close');
 
     if (modal && modalImg && closeBtn) {
-        
+
         // Disparador para la imagen principal del CATÁLOGO
         if (mainImage) {
             mainImage.addEventListener('click', function() {
@@ -153,8 +153,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 const pack = this.dataset.pack;
                 const agendaNumber = '525538775248';
                 let message = pack
-                    ? `Hola Stella Marie, me interesa apartar el ${pack} de la Agenda Católica 2027 en preventa.`
-                    : 'Hola Stella Marie, me interesa la preventa de la Agenda Católica 2027.';
+                    ? `Hola Stella Marie, me interesa comprar el ${pack} de la Agenda Católica 2027.`
+                    : 'Hola Stella Marie, me interesa comprar la Agenda Católica 2027.';
                 const encodedMessage = encodeURIComponent(message);
                 const whatsappURL = `https://wa.me/${agendaNumber}?text=${encodedMessage}`;
                 window.open(whatsappURL, '_blank', 'noopener,noreferrer');
