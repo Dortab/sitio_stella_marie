@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', function() {
-    
+
     // --- Funcionalidad del Menú Móvil ---
     const navToggle = document.querySelector('.nav-toggle');
     const navMenu = document.querySelector('.nav-menu');
@@ -25,6 +25,62 @@ document.addEventListener('DOMContentLoaded', function() {
                 navMenu.classList.remove('active');
             });
         });
+    }
+
+    // --- Franja de Aviso de la Agenda (Todas las páginas) ---
+    const preventaStrip = document.getElementById('preventa-strip');
+    const preventaStripClose = document.getElementById('preventa-strip-close');
+
+    if (preventaStrip && preventaStripClose) {
+        try {
+            if (sessionStorage.getItem('preventaStripClosed') === '1') {
+                preventaStrip.style.display = 'none';
+            }
+        } catch (e) {}
+
+        preventaStripClose.addEventListener('click', function() {
+            preventaStrip.style.display = 'none';
+            try {
+                sessionStorage.setItem('preventaStripClosed', '1');
+            } catch (e) {}
+        });
+    }
+
+    // --- Tarjeta Flotante de la Agenda (Página Santoral) ---
+    // Aparece después de 15 segundos o al bajar en la página, una vez por visita.
+    const preventaCard = document.getElementById('preventa-card');
+    const preventaCardClose = document.getElementById('preventa-card-close');
+
+    if (preventaCard && preventaCardClose) {
+        let cardClosed = false;
+        try {
+            cardClosed = sessionStorage.getItem('preventaCardClosed') === '1';
+        } catch (e) {}
+
+        if (!cardClosed) {
+            let cardTimer;
+            const onScroll = function() {
+                if (window.scrollY > 600) {
+                    showCard();
+                }
+            };
+            const showCard = function() {
+                preventaCard.hidden = false;
+                window.removeEventListener('scroll', onScroll);
+                clearTimeout(cardTimer);
+            };
+            cardTimer = setTimeout(showCard, 15000);
+            window.addEventListener('scroll', onScroll, { passive: true });
+        }
+
+        const hideCard = function() {
+            preventaCard.hidden = true;
+            try {
+                sessionStorage.setItem('preventaCardClosed', '1');
+            } catch (e) {}
+        };
+        preventaCardClose.addEventListener('click', hideCard);
+        preventaCard.querySelector('a').addEventListener('click', hideCard);
     }
 
     // --- Validador de Teléfono (Solo Números) ---
@@ -56,7 +112,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const closeBtn = document.getElementById('modal-close');
 
     if (modal && modalImg && closeBtn) {
-        
+
         // Disparador para la imagen principal del CATÁLOGO
         if (mainImage) {
             mainImage.addEventListener('click', function() {
@@ -65,8 +121,8 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         }
 
-        // Disparadores para las infografías del CATECISMO
-        const infographicImages = document.querySelectorAll('.infographic-thumbnail');
+        // Disparadores para las infografías del CATECISMO y las imágenes de la agenda
+        const infographicImages = document.querySelectorAll('.infographic-thumbnail, .zoomable');
         if (infographicImages.length > 0) {
             infographicImages.forEach(img => {
                 img.addEventListener('click', function() {
@@ -88,18 +144,21 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // --- Botón Dinámico de WhatsApp (Página Catálogo) ---
-    const whatsappBtn = document.getElementById('whatsapp-button');
-    const quantityInput = document.getElementById('quantity');
+    // --- Botones de Paquetes por WhatsApp (Página Catálogo) ---
+    const packButtons = document.querySelectorAll('.pack-button');
 
-    if (whatsappBtn && quantityInput) {
-        whatsappBtn.addEventListener('click', function() {
-            const quantity = quantityInput.value;
-            const baseNumber = '525512436351';
-            let message = `Hola, me interesa adquirir ${quantity} agenda(s). Quiero conocer el precio y gastos de envío.`;
-            const encodedMessage = encodeURIComponent(message);
-            const whatsappURL = `https://wa.me/${baseNumber}?text=${encodedMessage}`;
-            window.open(whatsappURL, '_blank', 'noopener,noreferrer');
+    if (packButtons.length > 0) {
+        packButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const pack = this.dataset.pack;
+                const agendaNumber = '525538775248';
+                let message = pack
+                    ? `Hola Stella Marie, me interesa comprar el ${pack} de la Agenda Católica 2027.`
+                    : 'Hola Stella Marie, me interesa comprar la Agenda Católica 2027.';
+                const encodedMessage = encodeURIComponent(message);
+                const whatsappURL = `https://wa.me/${agendaNumber}?text=${encodedMessage}`;
+                window.open(whatsappURL, '_blank', 'noopener,noreferrer');
+            });
         });
     }
 
